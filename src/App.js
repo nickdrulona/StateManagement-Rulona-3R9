@@ -1,25 +1,33 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
 
-function App() {
+export default function App() {
+  const [count, setCount] = useState(0);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <div 
+      style={{
+        height: "100vh",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        textAlign: "center",
+        flexDirection: "column"
+      }}
+    >
+      <h1>Counter: {count}</h1>
+
+      <div style={{ marginTop: 20 }}>
+        <button onClick={() => setCount(count + 1)}>
+          Increase
+        </button>
+
+        <button 
+          onClick={() => setCount(count - 1)} 
+          style={{ marginLeft: 10 }}
         >
-          Learn React
-        </a>
-      </header>
+          Decrease
+        </button>
+      </div>
     </div>
   );
 }
-
-export default App;
